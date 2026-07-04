@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ Number Disco Challenge 🕺</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Orbitron & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at center, #1e0b36 0%, #090214 100%);
+            overflow-x: hidden;
+        }
+        .digital-font {
+            font-family: 'Orbitron', sans-serif;
+        }
+        /* Neon effects */
+        .neon-border-red {
+            box-shadow: 0 0 15px rgba(255, 0, 85, 0.6), inset 0 0 10px rgba(255, 0, 85, 0.4);
+        }
+        .neon-border-blue {
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.6), inset 0 0 10px rgba(0, 240, 255, 0.4);
+        }
+        .neon-text-red {
+            text-shadow: 0 0 8px rgba(255, 0, 85, 0.8), 0 0 20px rgba(255, 0, 85, 0.5);
+        }
+        .neon-text-blue {
+            text-shadow: 0 0 8px rgba(0, 240, 255, 0.8), 0 0 20px rgba(0, 240, 255, 0.5);
+        }
+        .neon-text-gold {
+            text-shadow: 0 0 8px rgba(234, 179, 8, 0.8), 0 0 20px rgba(234, 179, 8, 0.5);
+        }
+        /* Disco Light Beams Animation */
+        @keyframes laser-left {
+            0%, 100% { transform: rotate(-35deg) scaleY(1); opacity: 0.3; }
+            50% { transform: rotate(15deg) scaleY(1.2); opacity: 0.7; }
+        }
+        @keyframes laser-right {
+            0%, 100% { transform: rotate(35deg) scaleY(1.2); opacity: 0.7; }
+            50% { transform: rotate(-15deg) scaleY(1); opacity: 0.3; }
+        }
+        .laser-beam-1 {
+            animation: laser-left 6s ease-in-out infinite alternate;
+            transform-origin: top left;
+        }
+        .laser-beam-2 {
+            animation: laser-right 8s ease-in-out infinite alternate;
+            transform-origin: top right;
+        }
+        /* Shaking animation on wrong answer */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .shake-element {
+            animation: shake 0.4s ease-in-out;
+        }
+        /* Pulse for flashing numbers */
+        @keyframes pulse-fast {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        .pulse-active {
+            animation: pulse-fast 0.2s ease-in-out;
+        }
+	
+	body {
+  -webkit-user-select: none; /* Safari */
+  -ms-user-select: none; /* IE 10 dan versi setelahnya */
+  user-select: none; /* Standar (Chrome, Firefox, Opera) */
+}
+    </style>
+</head>
+<body class="min-h-screen text-white relative">
+
+    <!-- Laser Lights BG -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="laser-beam-1 absolute top-0 left-10 w-32 h-[120vh] bg-gradient-to-b from-pink-500/20 to-transparent blur-xl"></div>
+        <div class="laser-beam-2 absolute top-0 right-10 w-36 h-[120vh] bg-gradient-to-b from-cyan-500/20 to-transparent blur-xl"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="relative z-10 max-w-6xl mx-auto px-4 py-6 flex flex-col justify-between min-h-screen">
+        
+        <!-- Header -->
+        <header class="text-center mb-4">
+            <h1 class="text-4xl md:text-5xl font-extrabold tracking-wider bg-gradient-to-r from-pink-500 via-purple-400 to-cyan-400 bg-clip-text text-transparent digital-font">
+                ⚡ NUMBER DISCO 🕺
+            </h1>
+            <p class="text-xs md:text-sm text-gray-300 mt-1 uppercase tracking-widest font-semibold">
+                Ikuti Irama • Selesaikan Operasi Matematika • Kuasai Panggung Dansa!
+            </p>
+        </header>
+
+        <!-- SCREEN 1: LOBBY & SETUP -->
+        <div id="lobbyScreen" class="bg-black/40 backdrop-blur-md border border-purple-900/50 p-6 rounded-2xl max-w-2xl mx-auto w-full mb-auto mt-auto">
+            <h2 class="text-2xl font-bold text-center text-yellow-400 mb-6 digital-font neon-text-gold">
+                <i class="fa-solid fa-gamepad mr-2"></i> PERSIAPAN DISCO
+            </h2>
+
+            <!-- Level Choice -->
+            <div class="mb-6">
+                <label class="block text-gray-300 font-bold mb-3 text-center">Pilih Jenjang Sekolah & Kecepatan:</label>
+                <div class="grid grid-cols-3 gap-3">
+                    <button onclick="selectLevel('SD')" id="btnLevelSD" class="level-btn py-4 rounded-xl border-2 border-purple-500 bg-purple-950/40 text-lg font-bold hover:bg-pink-600 hover:border-pink-500 transition-all duration-300 flex flex-col items-center gap-1">
+                        <span class="text-xl">🎒 SD</span>
+                        <span class="text-[10px] text-pink-300 font-normal">Tambah & Kurang (1.2 dtk)</span>
+                    </button>
+                    <button onclick="selectLevel('SMP')" id="btnLevelSMP" class="level-btn py-4 rounded-xl border-2 border-purple-500 bg-purple-950/40 text-lg font-bold hover:bg-pink-600 hover:border-pink-500 transition-all duration-300 flex flex-col items-center gap-1">
+                        <span class="text-xl">🏫 SMP</span>
+                        <span class="text-[10px] text-pink-300 font-normal">+ - × ÷ (1.0 dtk)</span>
+                    </button>
+                    <button onclick="selectLevel('SMA')" id="btnLevelSMA" class="level-btn py-4 rounded-xl border-2 border-purple-500 bg-purple-950/40 text-lg font-bold hover:bg-pink-600 hover:border-pink-500 transition-all duration-300 flex flex-col items-center gap-1">
+                        <span class="text-xl">🎓 SMA</span>
+                        <span class="text-[10px] text-pink-300 font-normal">+ - × ÷ x² √ (0.8 dtk)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Opsi Jumlah Ronde -->
+            <div class="mb-6">
+                <label class="block text-gray-300 font-bold mb-3 text-center">Pilih Jumlah Ronde:</label>
+                <div class="grid grid-cols-4 gap-3">
+                    <button onclick="selectRounds(3)" id="btnRound3" class="round-btn py-3 rounded-xl border-2 border-purple-500 bg-purple-950/40 text-sm font-bold hover:bg-pink-600 hover:border-pink-500 transition-all duration-300">
+                        3 Ronde
+                    </button>
+                    <button onclick="selectRounds(5)" id="btnRound5" class="round-btn py-3 rounded-xl border-2 border-purple-500 bg-purple-950/40 text-sm font-bold hover:bg-pink-600 hover:border-pink-500 transition-all duration-300">
+                        5 Ronde
+                    </button>
+                    <button onclick="selectRounds(10)" id="btnRound10" class="round-btn py-3 rounded-xl border-2 border-purple-500 bg-purple-950/40 text-sm font-bold hover:bg-pink-600 hover:border-pink-500 transition-all duration-300">
+                        10 Ronde
+                    </button>
+                    <button onclick="selectRounds('unlimited')" id="btnRoundUnlimited" class="round-btn py-3 rounded-xl border-2 border-purple-500 bg-purple-950/40 text-sm font-bold hover:bg-pink-600 hover:border-pink-500 transition-all duration-300">
+                        ∞ Ronde
+                    </button>
+                </div>
+            </div>
+
+            <!-- Players Custom Names -->
+            <div class="grid grid-cols-2 gap-4 mb-6">
+                <div>
+                    <label class="block text-pink-400 text-sm font-bold mb-2"><i class="fa-solid fa-user text-xs mr-1"></i> Player 1 (Kiri)</label>
+                    <input type="text" id="p1Name" value="Dancer 1" class="w-full bg-slate-900/80 border border-pink-500 rounded-lg p-2.5 text-white text-center focus:outline-none focus:ring-2 focus:ring-pink-400 font-semibold">
+                </div>
+                <div>
+                    <label class="block text-cyan-400 text-sm font-bold mb-2"><i class="fa-solid fa-user text-xs mr-1"></i> Player 2 (Kanan)</label>
+                    <input type="text" id="p2Name" value="Dancer 2" class="w-full bg-slate-900/80 border border-cyan-500 rounded-lg p-2.5 text-white text-center focus:outline-none focus:ring-2 focus:ring-cyan-400 font-semibold">
+                </div>
+            </div>
+
+            <!-- Rules / Info Panel -->
+            <div class="bg-slate-950/80 rounded-xl p-4 border border-purple-900/40 text-sm text-gray-300 mb-6">
+                <h3 class="font-bold text-yellow-400 mb-2"><i class="fa-solid fa-circle-info mr-1"></i> Aturan Main Baru:</h3>
+                <ul class="list-disc list-inside space-y-1 text-xs">
+                    <li>Angka dan operator matematika berwarna <strong class="text-pink-400">Merah</strong> & <strong class="text-cyan-400">Biru</strong> akan berkedip bergantian.</li>
+                    <li>Hitunglah hasil operasi secara beruntun dari awal sequence sampai selesai (dimulai dari angka $0$).</li>
+                    <li><strong>SD:</strong> Operasi dasar tambah/kurang angka kecil.</li>
+                    <li><strong>SMP:</strong> Melibatkan perkalian ($\times$) dan pembagian ($\div$) dengan jaminan hasil berupa bilangan bulat.</li>
+                    <li><strong>SMA:</strong> Melibatkan kuadrat ($x^2$) dan akar kuadrat ($\sqrt{x}$) berkecepatan tinggi!</li>
+                    <li>Dapatkan poin terbanyak hingga ronde selesai!</li>
+                </ul>
+            </div>
+
+            <!-- Start Game Trigger -->
+            <button onclick="startGame()" class="w-full bg-gradient-to-r from-pink-500 to-cyan-500 text-white font-bold py-4 px-6 rounded-xl hover:scale-105 active:scale-95 transition-all text-xl shadow-lg shadow-purple-500/20 digital-font">
+                MULAI DISCO 🕺🎵
+            </button>
+        </div>
+
+        <!-- SCREEN 2: GAMEPLAY FLOOR -->
+        <div id="gameScreen" class="hidden flex-col flex-grow justify-between gap-6 z-10">
+            
+            <!-- Disco Control & Indicator Topbar -->
+            <div class="flex justify-between items-center bg-black/50 p-3 rounded-xl border border-purple-950">
+                <div class="flex flex-wrap items-center gap-3">
+                    <span class="bg-purple-900/80 text-yellow-300 font-extrabold text-xs px-3 py-1.5 rounded-full border border-yellow-500/40" id="badgeLevel">
+                        JENJANG: SD
+                    </span>
+                    <span id="loopCounter" class="text-xs text-gray-300 font-semibold">
+                        Loop: <span class="text-pink-400 font-bold" id="loopNum">1</span>
+                    </span>
+                    <span id="roundCounter" class="text-xs text-gray-300 font-semibold border-l border-purple-900/60 pl-3">
+                        Ronde: <span class="text-cyan-400 font-bold" id="currentRoundNum">1</span> / <span class="text-cyan-400 font-bold" id="totalRoundsNum">5</span>
+                    </span>
+                </div>
+
+                <!-- Music / Audio Toggle -->
+                <div class="flex items-center gap-2">
+                    <button onclick="toggleMute()" id="btnMute" class="bg-slate-800 hover:bg-slate-700 text-white w-9 h-9 rounded-full flex items-center justify-center transition-all">
+                        <i class="fa-solid fa-volume-high" id="muteIcon"></i>
+                    </button>
+                    <button onclick="showLobby()" class="bg-rose-950 hover:bg-rose-900 text-rose-300 text-xs font-bold px-3 py-2 rounded-lg border border-rose-800 transition-all">
+                        <i class="fa-solid fa-arrow-rotate-left mr-1"></i> Atur Ulang
+                    </button>
+                </div>
+            </div>
+
+            <!-- The Big Disco Screens (Alternating Displays) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-auto">
+                <!-- RED SCREEN -->
+                <div id="discoRedPanel" class="bg-black/80 rounded-2xl p-6 border-2 border-pink-600 flex flex-col items-center justify-center relative min-h-[200px] md:min-h-[250px] transition-all duration-150">
+                    <div class="absolute top-3 left-4 text-pink-500 font-extrabold text-xs tracking-widest uppercase">
+                        🔴 Operasi MERAH
+                    </div>
+                    <!-- Active index indicator dots -->
+                    <div class="absolute top-3 right-4 flex gap-1" id="redDots"></div>
+                    
+                    <div id="displayRed" class="text-6xl md:text-7xl font-black neon-text-red digital-font transition-all transform duration-100 flex items-center justify-center h-full">
+                        --
+                    </div>
+                </div>
+
+                <!-- BLUE SCREEN -->
+                <div id="discoBluePanel" class="bg-black/80 rounded-2xl p-6 border-2 border-cyan-600 flex flex-col items-center justify-center relative min-h-[200px] md:min-h-[250px] transition-all duration-150">
+                    <div class="absolute top-3 left-4 text-cyan-400 font-extrabold text-xs tracking-widest uppercase">
+                        🔵 Operasi BIRU
+                    </div>
+                    <!-- Active index indicator dots -->
+                    <div class="absolute top-3 right-4 flex gap-1" id="blueDots"></div>
+
+                    <div id="displayBlue" class="text-6xl md:text-7xl font-black neon-text-blue digital-font transition-all transform duration-100 flex items-center justify-center h-full">
+                        --
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2 Players Answer Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Player 1 Panel (Kiri) -->
+                <div id="p1Box" class="bg-slate-950/80 rounded-2xl p-4 border border-pink-500/40 relative">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="text-lg font-bold text-pink-400 flex items-center gap-1.5">
+                            <i class="fa-solid fa-user-ninja"></i>
+                            <span id="p1Title">Player 1</span>
+                        </h3>
+                        <span class="text-xs text-slate-400 bg-pink-950/50 px-2 py-1 rounded border border-pink-900" id="p1Score">Skor: 0</span>
+                    </div>
+
+                    <!-- Input Columns -->
+                    <div class="grid grid-cols-2 gap-3 mb-3">
+                        <div>
+                            <label class="block text-[11px] text-pink-400 font-bold mb-1 uppercase">Hasil Merah 🔴</label>
+                            <input type="number" id="p1AnsRed" placeholder="?" class="w-full bg-slate-900 border border-pink-500/50 rounded-xl p-3 text-center text-xl font-bold focus:outline-none focus:ring-2 focus:ring-pink-500 text-white">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-cyan-400 font-bold mb-1 uppercase">Hasil Biru 🔵</label>
+                            <input type="number" id="p1AnsBlue" placeholder="?" class="w-full bg-slate-900 border border-cyan-500/50 rounded-xl p-3 text-center text-xl font-bold focus:outline-none focus:ring-2 focus:ring-cyan-500 text-white">
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button onclick="checkAnswer(1)" class="w-full py-3 bg-pink-600 hover:bg-pink-500 text-white font-extrabold rounded-xl transition-all shadow-md shadow-pink-900/40 hover:scale-[1.02] active:scale-[0.98]">
+                        KUNCI JAWABAN <i class="fa-solid fa-lock ml-1"></i>
+                    </button>
+                    
+                    <!-- Alert/Result Feedback -->
+                    <div id="p1Feedback" class="hidden absolute inset-0 bg-slate-950/95 rounded-2xl flex flex-col items-center justify-center p-4 transition-all z-20">
+                        <div id="p1FeedbackIcon" class="text-4xl mb-2">❌</div>
+                        <div id="p1FeedbackMsg" class="font-bold text-center">Salah!</div>
+                        <p class="text-[10px] text-slate-400 mt-1">Mengunci kembali dalam <span id="p1Timer">3</span> dtk...</p>
+                    </div>
+                </div>
+
+                <!-- Player 2 Panel (Kanan) -->
+                <div id="p2Box" class="bg-slate-950/80 rounded-2xl p-4 border border-cyan-500/40 relative">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="text-lg font-bold text-cyan-400 flex items-center gap-1.5">
+                            <i class="fa-solid fa-user-astronaut"></i>
+                            <span id="p2Title">Player 2</span>
+                        </h3>
+                        <span class="text-xs text-slate-400 bg-cyan-950/50 px-2 py-1 rounded border border-cyan-900" id="p2Score">Skor: 0</span>
+                    </div>
+
+                    <!-- Input Columns -->
+                    <div class="grid grid-cols-2 gap-3 mb-3">
+                        <div>
+                            <label class="block text-[11px] text-pink-400 font-bold mb-1 uppercase">Hasil Merah 🔴</label>
+                            <input type="number" id="p2AnsRed" placeholder="?" class="w-full bg-slate-900 border border-pink-500/50 rounded-xl p-3 text-center text-xl font-bold focus:outline-none focus:ring-2 focus:ring-pink-500 text-white">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-cyan-400 font-bold mb-1 uppercase">Hasil Biru 🔵</label>
+                            <input type="number" id="p2AnsBlue" placeholder="?" class="w-full bg-slate-900 border border-cyan-500/50 rounded-xl p-3 text-center text-xl font-bold focus:outline-none focus:ring-2 focus:ring-cyan-500 text-white">
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button onclick="checkAnswer(2)" class="w-full py-3 bg-cyan-600 hover:bg-cyan-500 text-white font-extrabold rounded-xl transition-all shadow-md shadow-cyan-900/40 hover:scale-[1.02] active:scale-[0.98]">
+                        KUNCI JAWABAN <i class="fa-solid fa-lock ml-1"></i>
+                    </button>
+
+                    <!-- Alert/Result Feedback -->
+                    <div id="p2Feedback" class="hidden absolute inset-0 bg-slate-950/95 rounded-2xl flex flex-col items-center justify-center p-4 transition-all z-20">
+                        <div id="p2FeedbackIcon" class="text-4xl mb-2">❌</div>
+                        <div id="p2FeedbackMsg" class="font-bold text-center">Salah!</div>
+                        <p class="text-[10px] text-slate-400 mt-1">Mengunci kembali dalam <span id="p2Timer">3</span> dtk...</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Hint & Skip Area -->
+            <div class="flex justify-center gap-4">
+                <button onclick="skipRound()" class="bg-slate-900 hover:bg-slate-800 border border-slate-700 text-gray-400 text-xs px-4 py-2 rounded-xl transition-all">
+                    ⏭️ Lewati Ronde Ini
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Overlay Modal for Game Over / Victory -->
+        <div id="winnerModal" class="fixed inset-0 bg-black/80 backdrop-blur-md hidden items-center justify-center z-50 p-4">
+            <div class="bg-gradient-to-b from-purple-900 to-black p-8 rounded-3xl max-w-md w-full border-2 border-yellow-400 text-center relative overflow-hidden">
+                <!-- Sparkles canvas -->
+                <canvas id="victoryCanvas" class="absolute inset-0 pointer-events-none w-full h-full"></canvas>
+                
+                <div class="relative z-10">
+                    <span class="text-6xl mb-4 block">🏆</span>
+                    <h2 class="text-3xl font-extrabold text-yellow-400 digital-font neon-text-gold uppercase tracking-wider mb-2" id="modalMainHeader">
+                        CHAMPION!
+                    </h2>
+                    <p class="text-lg font-bold text-white mb-1" id="winnerLabel">
+                        Dancer 1 Menang Ronde Ini!
+                    </p>
+                    <p class="text-xs text-gray-300 mb-6" id="winnerStat">
+                        Jawaban Tepat: M = 15, B = 2
+                    </p>
+
+                    <!-- Scoreboard overview -->
+                    <div class="bg-slate-950/80 p-4 rounded-xl border border-purple-500/40 text-left mb-6">
+                        <h4 class="text-xs text-yellow-400 font-bold uppercase tracking-wider mb-2 text-center" id="scoreboardTitle">Rekapitulasi Skor</h4>
+                        <div class="flex justify-between text-sm py-1 border-b border-purple-900">
+                            <span id="p1ScoreName">Player 1:</span>
+                            <span id="p1ScoreVal" class="font-bold text-pink-400">0 Poin</span>
+                        </div>
+                        <div class="flex justify-between text-sm py-1">
+                            <span id="p2ScoreName">Player 2:</span>
+                            <span id="p2ScoreVal" class="font-bold text-cyan-400">0 Poin</span>
+                        </div>
+                    </div>
+
+                    <!-- Buttons (Populated dynamically) -->
+                    <div class="flex flex-col gap-2.5" id="modalButtonsContainer">
+                        <!-- Filled dynamically by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hint Overlay Dialog -->
+        <div id="hintModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden items-center justify-center z-40 p-4">
+            <div class="bg-slate-950 p-6 rounded-2xl border border-yellow-500/50 max-w-lg w-full text-center">
+                <div class="text-yellow-400 text-4xl mb-2"><i class="fa-solid fa-lightbulb"></i></div>
+                <h3 class="text-xl font-bold text-white mb-2">Petunjuk Alur Operasi</h3>
+                <div class="text-sm text-gray-300 mb-4 text-left" id="hintText"></div>
+                <button onclick="closeHint()" class="bg-yellow-500 hover:bg-yellow-400 text-black font-extrabold px-6 py-2.5 rounded-xl text-sm transition-all">
+                    Oke, Saya Paham!
+                </button>
+            </div>
+        </div>
+
+        <!-- Toast Notification Panel -->
+        <div id="toastBox" class="fixed bottom-4 right-4 bg-slate-900 border-2 border-purple-500 px-4 py-3 rounded-xl text-sm font-bold shadow-2xl z-50 transform translate-y-20 opacity-0 transition-all duration-300 flex items-center gap-2">
+            <span id="toastIcon">🚀</span>
+            <span id="toastMsg" class="text-white">Ada pemberitahuan baru!</span>
+        </div>
+
+        <!-- Footer Info -->
+        <footer class="text-center mt-4 text-[10px] text-purple-400/60 font-semibold uppercase tracking-widest">
+            🎵 Dibuat penuh dedikasi oleh: <span class="font-bold text-pink-500 tracking-wider">Tretan Jamal</span>
+        </footer>
+    </div>
+
+    <!-- Script / Logic -->
+    <script>
+        // Game State Variables
+        let currentLevel = 'SD'; // SD, SMP, SMA
+        let selectedRoundsSetting = 5; // default rounds
+        let gameState = {
+            isPlaying: false,
+            p1Name: 'Dancer 1',
+            p2Name: 'Dancer 2',
+            p1Score: 0,
+            p2Score: 0,
+            currentRound: 1,
+            totalRounds: 5, // can be numeric or 'unlimited'
+            loopCount: 1,
+            muted: false
+        };
+
+        // Number & Operation sequences for current round
+        let sequenceLength = 4;
+        let speedInterval = 1200; // default (SD)
+        
+        // Sequences format: array of objects { display: text, mathFunc: function to apply }
+        let redSeq = [];
+        let blueSeq = [];
+        let redTotal = 0;
+        let blueTotal = 0;
+
+        // Display state loop index pointers
+        let activeIdx = 0; // index of number in sequence
+        let isRedTurn = true; // toggles between Red flash & Blue flash
+        let discoTimer = null; // main loop timer
+
+        // Audio System
+        let audioCtx = null;
+
+        // Keyboard Shortcut Lock Prevent keys
+        const p1Inputs = ['p1AnsRed', 'p1AnsBlue'];
+        const p2Inputs = ['p2AnsRed', 'p2AnsBlue'];
+
+        // Synthesizer Audio Engine using Web Audio API
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        // Play synth beats & sounds
+        function playBeep(frequency, type, duration, volume = 0.15) {
+            if (gameState.muted) return;
+            try {
+                initAudio();
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                
+                const osc = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                
+                osc.type = type; // 'sine', 'square', 'sawtooth', 'triangle'
+                osc.frequency.setValueAtTime(frequency, audioCtx.currentTime);
+                
+                gainNode.gain.setValueAtTime(volume, audioCtx.currentTime);
+                // Clean envelope release
+                gainNode.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+                
+                osc.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {
+                console.warn("Audio context error:", e);
+            }
+        }
+
+        // Custom Beat Backing synth line
+        function playGroovyBeat(isRed) {
+            if (isRed) {
+                playBeep(90, 'sine', 0.15, 0.4); // Kick drum
+                setTimeout(() => playBeep(660, 'triangle', 0.1, 0.1), 50); // Synth lead highlight
+            } else {
+                playBeep(150, 'triangle', 0.12, 0.3); // Snare snap
+                setTimeout(() => playBeep(880, 'triangle', 0.1, 0.1), 50); // High chime synth
+            }
+        }
+
+        // Fun sound effect packs
+        function playEffect(style) {
+            if (gameState.muted) return;
+            try {
+                initAudio();
+                const now = audioCtx.currentTime;
+                if (style === 'success') {
+                    [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+                        setTimeout(() => {
+                            playBeep(freq, 'sine', 0.25, 0.2);
+                        }, idx * 100);
+                    });
+                } else if (style === 'wrong') {
+                    playBeep(180, 'sawtooth', 0.4, 0.25);
+                    setTimeout(() => playBeep(120, 'sawtooth', 0.3, 0.2), 100);
+                } else if (style === 'levelUp') {
+                    [1000, 1200, 1400, 1600, 2000].forEach((freq, idx) => {
+                        setTimeout(() => {
+                            playBeep(freq, 'triangle', 0.15, 0.1);
+                        }, idx * 60);
+                    });
+                }
+            } catch (e) {
+                console.warn(e);
+            }
+        }
+
+        // Level choice handler
+        function selectLevel(level) {
+            currentLevel = level;
+            document.querySelectorAll('.level-btn').forEach(btn => {
+                btn.classList.remove('bg-gradient-to-r', 'from-pink-600', 'to-purple-600', 'border-yellow-400');
+                btn.classList.add('bg-purple-950/40', 'border-purple-500');
+            });
+
+            let selectedBtn = document.getElementById('btnLevel' + level);
+            selectedBtn.classList.remove('bg-purple-950/40', 'border-purple-500');
+            selectedBtn.classList.add('bg-gradient-to-r', 'from-pink-600', 'to-purple-600', 'border-yellow-400');
+
+            if (level === 'SD') {
+                speedInterval = 1200; // 1.2 detik
+            } else if (level === 'SMP') {
+                speedInterval = 1000; // 1.0 detik
+            } else {
+                speedInterval = 800;  // 0.8 detik
+            }
+
+            playBeep(440 + (level === 'SD' ? 100 : level === 'SMP' ? 200 : 400), 'triangle', 0.15);
+        }
+
+        // Round choice handler
+        function selectRounds(rounds) {
+            selectedRoundsSetting = rounds;
+            document.querySelectorAll('.round-btn').forEach(btn => {
+                btn.classList.remove('bg-gradient-to-r', 'from-pink-600', 'to-purple-600', 'border-yellow-400');
+                btn.classList.add('bg-purple-950/40', 'border-purple-500');
+            });
+
+            let selectedId = 'btnRound' + (rounds === 'unlimited' ? 'Unlimited' : rounds);
+            let selectedBtn = document.getElementById(selectedId);
+            if (selectedBtn) {
+                selectedBtn.classList.remove('bg-purple-950/40', 'border-purple-500');
+                selectedBtn.classList.add('bg-gradient-to-r', 'from-pink-600', 'to-purple-600', 'border-yellow-400');
+            }
+
+            playBeep(350, 'triangle', 0.15);
+        }
+
+        // Set default selections
+        selectLevel('SD');
+        selectRounds(5);
+
+        /**
+         * Helper to generate mathematically valid operations based on current accumulators
+         * to make sure the target results are always integers and stay within an educational, fun range.
+         */
+        function generateSequenceForColor(level, steps) {
+            let sequence = [];
+            let currentVal = 0; // Starts from 0 dynamically
+
+            // First step is always establishing a starting number
+            let startVal = Math.floor(Math.random() * 8) + 3; // Starts with 3 to 10
+            sequence.push({
+                display: `${startVal}`,
+                mathFunc: (acc) => startVal,
+                explain: `Mulai dengan ${startVal}`
+            });
+            currentVal = startVal;
+
+            for (let i = 1; i < steps; i++) {
+                if (level === 'SD') {
+                    // SD: Only addition and subtraction of small integers (1-9)
+                    let isPlus = Math.random() > 0.4 || currentVal < 4; // bias to add if too small
+                    let diff = Math.floor(Math.random() * 7) + 1; // 1 to 7
+
+                    if (isPlus) {
+                        let target = diff;
+                        sequence.push({
+                            display: `+${target}`,
+                            mathFunc: (acc) => acc + target,
+                            explain: `Tambah ${target}`
+                        });
+                        currentVal += target;
+                    } else {
+                        let target = Math.min(diff, currentVal - 1); // Avoid going below 1 if possible
+                        if (target <= 0) target = 1;
+                        sequence.push({
+                            display: `-${target}`,
+                            mathFunc: (acc) => acc - target,
+                            explain: `Kurang ${target}`
+                        });
+                        currentVal -= target;
+                    }
+                } 
+                else if (level === 'SMP') {
+                    // SMP: Addition, Subtraction, Multiplication (2-5), and clean Division (2-4)
+                    let choice = Math.floor(Math.random() * 4); // 0: +, 1: -, 2: *, 3: /
+                    
+                    if (choice === 0) {
+                        let val = Math.floor(Math.random() * 12) + 2;
+                        sequence.push({
+                            display: `+${val}`,
+                            mathFunc: (acc) => acc + val,
+                            explain: `Tambah ${val}`
+                        });
+                        currentVal += val;
+                    } else if (choice === 1) {
+                        let val = Math.floor(Math.random() * 10) + 1;
+                        sequence.push({
+                            display: `-${val}`,
+                            mathFunc: (acc) => acc - val,
+                            explain: `Kurang ${val}`
+                        });
+                        currentVal -= val;
+                    } else if (choice === 2 && currentVal < 15) { 
+                        // Multiplication with small multiplier to keep numbers within reason
+                        let val = Math.floor(Math.random() * 3) + 2; // 2 to 4
+                        sequence.push({
+                            display: `×${val}`,
+                            mathFunc: (acc) => acc * val,
+                            explain: `Kali ${val}`
+                        });
+                        currentVal *= val;
+                    } else { 
+                        // Clean Division helper: find divisors of currentVal
+                        let potentialDivisors = [];
+                        for (let d = 2; d <= 5; d++) {
+                            if (currentVal % d === 0 && currentVal !== d) {
+                                potentialDivisors.push(d);
+                            }
+                        }
+                        if (potentialDivisors.length > 0) {
+                            let div = potentialDivisors[Math.floor(Math.random() * potentialDivisors.length)];
+                            sequence.push({
+                                display: `÷${div}`,
+                                mathFunc: (acc) => acc / div,
+                                explain: `Bagi ${div}`
+                            });
+                            currentVal /= div;
+                        } else {
+                            // Fallback to simple addition if no nice divisor is found
+                            let val = Math.floor(Math.random() * 5) + 3;
+                            sequence.push({
+                                display: `+${val}`,
+                                mathFunc: (acc) => acc + val,
+                                explain: `Tambah ${val}`
+                            });
+                            currentVal += val;
+                        }
+                    }
+                } 
+                else { // SMA Level
+                    // SMA: All operations + Power of 2 (x^2) and Square Root (sqrt(x))
+                    // Ensure numbers are perfectly structured
+                    let choice = Math.floor(Math.random() * 6); // 0:+, 1:-, 2:*, 3:/, 4:^2, 5:sqrt
+
+                    if (choice === 4 && currentVal >= 2 && currentVal <= 8) {
+                        // Power of 2 (Pangkat Dua)
+                        sequence.push({
+                            display: `x²`,
+                            mathFunc: (acc) => acc * acc,
+                            explain: `Kuadratkan (Pangkat Dua)`
+                        });
+                        currentVal = currentVal * currentVal;
+                    } 
+                    else if (choice === 5 && currentVal > 1) {
+                        // Square root (Akar Kuadrat) - must transform currentVal into a perfect square first
+                        let perfectSquares = [4, 9, 16, 25, 36, 49, 64];
+                        let nearestSquare = perfectSquares.find(sq => sq >= currentVal) || 16;
+                        let adjustment = nearestSquare - currentVal;
+                        
+                        if (adjustment !== 0) {
+                            // Quick adjustment operation first so square root is exact
+                            let sign = adjustment > 0 ? '+' : '';
+                            sequence.push({
+                                display: `${sign}${adjustment}`,
+                                mathFunc: (acc) => acc + adjustment,
+                                explain: `Sesuaikan ${sign}${adjustment}`
+                            });
+                            currentVal += adjustment;
+                        }
+                        
+                        let rootResult = Math.sqrt(currentVal);
+                        sequence.push({
+                            display: `√x`,
+                            mathFunc: (acc) => Math.sqrt(acc),
+                            explain: `Akar Kuadrat`
+                        });
+                        currentVal = rootResult;
+                    } 
+                    else if (choice === 2 && currentVal < 25) {
+                        // multiplication
+                        let val = Math.floor(Math.random() * 4) + 2; // 2 to 5
+                        sequence.push({
+                            display: `×${val}`,
+                            mathFunc: (acc) => acc * val,
+                            explain: `Kali ${val}`
+                        });
+                        currentVal *= val;
+                    } 
+                    else if (choice === 3) {
+                        // division
+                        let potentialDivisors = [];
+                        for (let d = 2; d <= 8; d++) {
+                            if (currentVal % d === 0 && currentVal !== d) {
+                                potentialDivisors.push(d);
+                            }
+                        }
+                        if (potentialDivisors.length > 0) {
+                            let div = potentialDivisors[Math.floor(Math.random() * potentialDivisors.length)];
+                            sequence.push({
+                                display: `÷${div}`,
+                                mathFunc: (acc) => acc / div,
+                                explain: `Bagi ${div}`
+                            });
+                            currentVal /= div;
+                        } else {
+                            let val = Math.floor(Math.random() * 15) + 5;
+                            sequence.push({
+                                display: `+${val}`,
+                                mathFunc: (acc) => acc + val,
+                                explain: `Tambah ${val}`
+                            });
+                            currentVal += val;
+                        }
+                    } 
+                    else if (choice === 1) {
+                        let val = Math.floor(Math.random() * 15) + 2;
+                        sequence.push({
+                            display: `-${val}`,
+                            mathFunc: (acc) => acc - val,
+                            explain: `Kurang ${val}`
+                        });
+                        currentVal -= val;
+                    } 
+                    else {
+                        let val = Math.floor(Math.random() * 20) + 5;
+                        sequence.push({
+                            display: `+${val}`,
+                            mathFunc: (acc) => acc + val,
+                            explain: `Tambah ${val}`
+                        });
+                        currentVal += val;
+                    }
+                }
+            }
+
+            return { seq: sequence, finalVal: currentVal };
+        }
+
+        // Generate values based on selected level
+        function generateSequences() {
+            if (currentLevel === 'SD') {
+                sequenceLength = 4;
+            } else if (currentLevel === 'SMP') {
+                sequenceLength = 5;
+            } else { // SMA
+                sequenceLength = 6;
+            }
+
+            let redData = generateSequenceForColor(currentLevel, sequenceLength);
+            let blueData = generateSequenceForColor(currentLevel, sequenceLength);
+
+            redSeq = redData.seq;
+            redTotal = redData.finalVal;
+
+            blueSeq = blueData.seq;
+            blueTotal = blueData.finalVal;
+
+            console.log("Secret Answers -> Red Final:", redTotal, "Blue Final:", blueTotal);
+            buildDotsMarkup();
+        }
+
+        // Create the small step progress tracker dots below color names
+        function buildDotsMarkup() {
+            const rDots = document.getElementById('redDots');
+            const bDots = document.getElementById('blueDots');
+            
+            rDots.innerHTML = '';
+            bDots.innerHTML = '';
+
+            for (let i = 0; i < sequenceLength; i++) {
+                rDots.innerHTML += `<div class="w-2 h-2 rounded-full bg-slate-800 border border-pink-900 transition-all duration-150" id="rDot-${i}"></div>`;
+                bDots.innerHTML += `<div class="w-2 h-2 rounded-full bg-slate-800 border border-cyan-950 transition-all duration-150" id="bDot-${i}"></div>`;
+            }
+        }
+
+        // Start Game Main Loop Controller
+        function startGame() {
+            gameState.p1Name = document.getElementById('p1Name').value.trim() || 'Dancer 1';
+            gameState.p2Name = document.getElementById('p2Name').value.trim() || 'Dancer 2';
+            
+            document.getElementById('p1Title').textContent = gameState.p1Name;
+            document.getElementById('p2Title').textContent = gameState.p2Name;
+            
+            document.getElementById('lobbyScreen').classList.add('hidden');
+            document.getElementById('gameScreen').classList.remove('hidden');
+
+            document.getElementById('badgeLevel').textContent = `JENJANG: ${currentLevel}`;
+            
+            // Reset round states
+            gameState.currentRound = 1;
+            gameState.totalRounds = selectedRoundsSetting;
+            gameState.p1Score = 0;
+            gameState.p2Score = 0;
+            updateScoreboard();
+
+            document.getElementById('currentRoundNum').textContent = gameState.currentRound;
+            document.getElementById('totalRoundsNum').textContent = gameState.totalRounds === 'unlimited' ? '∞' : gameState.totalRounds;
+
+            gameState.loopCount = 1;
+            document.getElementById('loopNum').textContent = gameState.loopCount;
+            gameState.isPlaying = true;
+
+            clearInputs();
+            generateSequences();
+            
+            activeIdx = 0;
+            isRedTurn = true;
+            
+            initAudio();
+            playEffect('levelUp');
+            showToast("🕺 Let's Dance! Amati layar baik-baik!", "⚡");
+
+            runDiscoLoop();
+        }
+
+        // Clear player response fields
+        function clearInputs() {
+            document.getElementById('p1AnsRed').value = '';
+            document.getElementById('p1AnsBlue').value = '';
+            document.getElementById('p2AnsRed').value = '';
+            document.getElementById('p2AnsBlue').value = '';
+        }
+
+        // Controls display rhythm & continuous looping
+        function runDiscoLoop() {
+            if (discoTimer) clearInterval(discoTimer);
+
+            discoTimer = setInterval(() => {
+                if (!gameState.isPlaying) return;
+
+                const dispRed = document.getElementById('displayRed');
+                const dispBlue = document.getElementById('displayBlue');
+                const redPanel = document.getElementById('discoRedPanel');
+                const bluePanel = document.getElementById('discoBluePanel');
+
+                dispRed.textContent = '--';
+                dispBlue.textContent = '--';
+                
+                for (let i = 0; i < sequenceLength; i++) {
+                    const rDot = document.getElementById(`rDot-${i}`);
+                    const bDot = document.getElementById(`bDot-${i}`);
+                    if (rDot) {
+                        rDot.classList.replace('bg-pink-500', 'bg-slate-800');
+                        rDot.classList.remove('shadow-[0_0_8px_#ff0055]');
+                    }
+                    if (bDot) {
+                        bDot.classList.replace('bg-cyan-400', 'bg-slate-800');
+                        bDot.classList.remove('shadow-[0_0_8px_#00f0ff]');
+                    }
+                }
+
+                if (isRedTurn) {
+                    let stepObj = redSeq[activeIdx];
+                    dispRed.textContent = stepObj.display;
+                    
+                    redPanel.classList.add('neon-border-red', 'bg-pink-950/20');
+                    bluePanel.classList.remove('neon-border-blue', 'bg-cyan-950/20');
+                    
+                    const activeDot = document.getElementById(`rDot-${activeIdx}`);
+                    if (activeDot) {
+                        activeDot.classList.replace('bg-slate-800', 'bg-pink-500');
+                        activeDot.classList.add('shadow-[0_0_8px_#ff0055]');
+                    }
+
+                    playGroovyBeat(true);
+                    isRedTurn = false;
+                } else {
+                    let stepObj = blueSeq[activeIdx];
+                    dispBlue.textContent = stepObj.display;
+
+                    bluePanel.classList.add('neon-border-blue', 'bg-cyan-950/20');
+                    redPanel.classList.remove('neon-border-red', 'bg-pink-950/20');
+
+                    const activeDot = document.getElementById(`bDot-${activeIdx}`);
+                    if (activeDot) {
+                        activeDot.classList.replace('bg-slate-800', 'bg-cyan-400');
+                        activeDot.classList.add('shadow-[0_0_8px_#00f0ff]');
+                    }
+
+                    playGroovyBeat(false);
+
+                    activeIdx++;
+                    isRedTurn = true;
+                }
+
+                if (activeIdx >= sequenceLength) {
+                    activeIdx = 0;
+                    gameState.loopCount++;
+                    
+                    setTimeout(() => {
+                        document.getElementById('loopNum').textContent = gameState.loopCount;
+                        const loopCounterEl = document.getElementById('loopCounter');
+                        loopCounterEl.classList.add('scale-110');
+                        setTimeout(() => loopCounterEl.classList.remove('scale-110'), 200);
+                    }, speedInterval / 2);
+                }
+
+            }, speedInterval);
+        }
+
+        // Evaluates answers for Player 1 or Player 2
+        function checkAnswer(playerNum) {
+            if (!gameState.isPlaying) return;
+
+            let redInputEl = document.getElementById(`p${playerNum}AnsRed`);
+            let blueInputEl = document.getElementById(`p${playerNum}AnsBlue`);
+
+            let playerAnsRed = parseInt(redInputEl.value);
+            let playerAnsBlue = parseInt(blueInputEl.value);
+
+            if (isNaN(playerAnsRed) || isNaN(playerAnsBlue)) {
+                showToast("Isi kedua kolom jawaban (Merah & Biru)!", "⚠️");
+                return;
+            }
+
+            if (playerAnsRed === redTotal && playerAnsBlue === blueTotal) {
+                gameState.isPlaying = false;
+                clearInterval(discoTimer);
+
+                // Add points
+                if (playerNum === 1) {
+                    gameState.p1Score += 10;
+                } else {
+                    gameState.p2Score += 10;
+                }
+
+                updateScoreboard();
+                playEffect('success');
+                triggerVictoryOverlay(playerNum);
+            } else {
+                playEffect('wrong');
+                triggerLockoutFeedback(playerNum);
+            }
+        }
+
+        // Lock screen feedback system to penalize spam guess attempts
+        function triggerLockoutFeedback(playerNum) {
+            const box = document.getElementById(`p${playerNum}Box`);
+            const feedbackPanel = document.getElementById(`p${playerNum}Feedback`);
+            const timerSpan = document.getElementById(`p${playerNum}Timer`);
+
+            box.classList.add('shake-element', 'border-red-600');
+            setTimeout(() => box.classList.remove('shake-element'), 500);
+
+            feedbackPanel.classList.remove('hidden');
+            let counter = 3;
+            timerSpan.textContent = counter;
+
+            let countdown = setInterval(() => {
+                counter--;
+                timerSpan.textContent = counter;
+                if (counter <= 0) {
+                    clearInterval(countdown);
+                    feedbackPanel.classList.add('hidden');
+                    box.classList.remove('border-red-600');
+                }
+            }, 1000);
+        }
+
+        // Refresh scores display panels
+        function updateScoreboard() {
+            document.getElementById('p1Score').textContent = `Skor: ${gameState.p1Score}`;
+            document.getElementById('p2Score').textContent = `Skor: ${gameState.p2Score}`;
+        }
+
+        // Celebrate correct answer
+        function triggerVictoryOverlay(winnerNum) {
+            const modal = document.getElementById('winnerModal');
+            const modalHeader = document.getElementById('modalMainHeader');
+            const winnerLabel = document.getElementById('winnerLabel');
+            const winnerStat = document.getElementById('winnerStat');
+            const buttonsContainer = document.getElementById('modalButtonsContainer');
+            
+            const winnerName = winnerNum === 1 ? gameState.p1Name : gameState.p2Name;
+
+            // Check if game is completely finished
+            const isLastRound = gameState.totalRounds !== 'unlimited' && gameState.currentRound >= gameState.totalRounds;
+
+            if (isLastRound) {
+                // Determine Grand Champion
+                modalHeader.textContent = "GAME OVER!";
+                modalHeader.className = "text-3xl font-extrabold text-red-500 digital-font neon-text-red uppercase tracking-wider mb-2";
+                
+                let grandChampionText = "";
+                if (gameState.p1Score > gameState.p2Score) {
+                    grandChampionText = `🏆 JUARA UTAMA: ${gameState.p1Name}! 🎉`;
+                } else if (gameState.p2Score > gameState.p1Score) {
+                    grandChampionText = `🏆 JUARA UTAMA: ${gameState.p2Name}! 🎉`;
+                } else {
+                    grandChampionText = `🤝 HASIL SERI! Pertandingan Hebat!`;
+                }
+
+                winnerLabel.textContent = grandChampionText;
+                winnerStat.innerHTML = `Ronde Akhir Selesai! Skor Total: <br><strong class="text-pink-400">${gameState.p1Name} (${gameState.p1Score})</strong> vs <strong class="text-cyan-400">${gameState.p2Name} (${gameState.p2Score})</strong>`;
+
+                // Set Buttons Container with redirect to klikajar.com/game-edukasi
+                buttonsContainer.innerHTML = `
+                    <a href="https://klikajar.com/game-edukasi" target="_blank" class="w-full text-center bg-gradient-to-r from-yellow-400 via-orange-500 to-pink-500 text-black font-black py-4 px-6 rounded-xl hover:scale-105 active:scale-95 transition-all shadow-lg shadow-orange-500/30 block text-base md:text-lg tracking-wide uppercase digital-font">
+                        🚀 Main Game Lainnya 🎮
+                    </a>
+                    <button onclick="showLobby()" class="w-full bg-slate-800 hover:bg-slate-700 text-gray-300 font-semibold py-2.5 rounded-xl text-xs transition-all">
+                        Kembali ke Lobby Utama
+                    </button>
+                `;
+            } else {
+                // Round Over (More rounds remaining)
+                modalHeader.textContent = "CHAMPION!";
+                modalHeader.className = "text-3xl font-extrabold text-yellow-400 digital-font neon-text-gold uppercase tracking-wider mb-2";
+                
+                winnerLabel.textContent = `${winnerName} Menang Ronde Ini! 🎉`;
+                winnerStat.innerHTML = `Jawaban Tepat: M = <strong class="text-pink-400 font-black">${redTotal}</strong> • B = <strong class="text-cyan-400 font-black">${blueTotal}</strong>`;
+
+                // Standard next round option
+                buttonsContainer.innerHTML = `
+                    <button onclick="nextRound()" class="w-full bg-gradient-to-r from-green-500 to-emerald-500 text-white font-extrabold py-3 rounded-xl hover:scale-105 active:scale-95 transition-all shadow-md">
+                        RONDE BERIKUTNYA <i class="fa-solid fa-play ml-1"></i>
+                    </button>
+                    <button onclick="showLobby()" class="w-full bg-slate-800 hover:bg-slate-700 text-gray-300 font-semibold py-2.5 rounded-xl text-xs transition-all">
+                        Keluar ke Lobby Utama
+                    </button>
+                `;
+            }
+
+            // Update modal scoreboard
+            document.getElementById('p1ScoreName').textContent = `${gameState.p1Name}:`;
+            document.getElementById('p1ScoreVal').textContent = `${gameState.p1Score} Poin`;
+            document.getElementById('p2ScoreName').textContent = `${gameState.p2Name}:`;
+            document.getElementById('p2ScoreVal').textContent = `${gameState.p2Score} Poin`;
+
+            modal.classList.replace('hidden', 'flex');
+            runCanvasConfetti();
+        }
+
+        // Next round initiator
+        function nextRound() {
+            document.getElementById('winnerModal').classList.replace('flex', 'hidden');
+            clearInputs();
+            
+            gameState.currentRound++;
+            document.getElementById('currentRoundNum').textContent = gameState.currentRound;
+
+            generateSequences();
+            
+            gameState.loopCount = 1;
+            document.getElementById('loopNum').textContent = gameState.loopCount;
+            gameState.isPlaying = true;
+            
+            activeIdx = 0;
+            isRedTurn = true;
+            
+            runDiscoLoop();
+            showToast(`Ronde ${gameState.currentRound} Dimulai! Ayo lebih fokus!`, "🎉");
+        }
+
+        // Reveals current calculations hints
+        function revealHint() {
+            const modal = document.getElementById('hintModal');
+            const textEl = document.getElementById('hintText');
+            
+            // Build explanatory list for RED
+            let redExplains = redSeq.map((step, idx) => {
+                return `<li>Langkah ${idx + 1}: <span class="text-pink-400 font-mono font-bold">${step.display}</span> (${step.explain})</li>`;
+            }).join('');
+
+            // Build explanatory list for BLUE
+            let blueExplains = blueSeq.map((step, idx) => {
+                return `<li>Langkah ${idx + 1}: <span class="text-cyan-400 font-mono font-bold">${step.display}</span> (${step.explain})</li>`;
+            }).join('');
+
+            textEl.innerHTML = `
+                <div class="space-y-4">
+                    <div>
+                        <h4 class="font-bold text-pink-400 mb-1 border-b border-pink-900/40 pb-1">🔴 ALUR MERAH:</h4>
+                        <ul class="list-disc list-inside text-xs space-y-1 text-gray-300">
+                            ${redExplains}
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-cyan-400 mb-1 border-b border-cyan-900/40 pb-1">🔵 ALUR BIRU:</h4>
+                        <ul class="list-disc list-inside text-xs space-y-1 text-gray-300">
+                            ${blueExplains}
+                        </ul>
+                    </div>
+                    <div class="bg-black/40 p-2 rounded border border-yellow-500/20 text-[11px] text-yellow-300">
+                        <strong>Cara Hitung:</strong> Hitunglah langkah demi langkah secara runtun mulai dari Langkah 1, lalu terapkan operasi Langkah 2 pada hasilnya, dst.
+                    </div>
+                </div>
+            `;
+
+            modal.classList.replace('hidden', 'flex');
+        }
+
+        function closeHint() {
+            document.getElementById('hintModal').classList.replace('flex', 'hidden');
+        }
+
+        // Fast forward skip button
+        function skipRound() {
+            showToast(`Ronde dilewati! Jawabannya M: ${redTotal}, B: ${blueTotal}`, "⏭️");
+            
+            // Check if game completely finished on skip
+            const isLastRound = gameState.totalRounds !== 'unlimited' && gameState.currentRound >= gameState.totalRounds;
+            if (isLastRound) {
+                triggerVictoryOverlay(0); // 0 means no round winner on this skip
+            } else {
+                nextRound();
+            }
+        }
+
+        // Return back configuration setup
+        function showLobby() {
+            if (discoTimer) clearInterval(discoTimer);
+            gameState.isPlaying = false;
+            
+            document.getElementById('winnerModal').classList.replace('flex', 'hidden');
+            document.getElementById('gameScreen').classList.add('hidden');
+            document.getElementById('lobbyScreen').classList.remove('hidden');
+        }
+
+        // Audio mute toggle button controller
+        function toggleMute() {
+            gameState.muted = !gameState.muted;
+            const icon = document.getElementById('muteIcon');
+            if (gameState.muted) {
+                icon.className = 'fa-solid fa-volume-xmark text-rose-500';
+                showToast("Suara dimatikan", "🔇");
+            } else {
+                icon.className = 'fa-solid fa-volume-high';
+                showToast("Suara diaktifkan", "🔊");
+                initAudio();
+                playBeep(520, 'sine', 0.1);
+            }
+        }
+
+        // Custom Toast banner triggers
+        function showToast(message, icon = "📢") {
+            const toast = document.getElementById('toastBox');
+            document.getElementById('toastIcon').textContent = icon;
+            document.getElementById('toastMsg').textContent = message;
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2500);
+        }
+
+        // Lightweight canvas particles confetti explosion
+        let animId = null;
+        function runCanvasConfetti() {
+            const canvas = document.getElementById('victoryCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = canvas.parentElement.offsetWidth;
+            canvas.height = canvas.parentElement.offsetHeight;
+
+            let particles = [];
+            const colors = ['#ff0055', '#00f0ff', '#eab308', '#a855f7', '#10b981'];
+
+            for (let i = 0; i < 75; i++) {
+                particles.push({
+                    x: canvas.width / 2,
+                    y: canvas.height / 2 + 20,
+                    vx: (Math.random() - 0.5) * 8,
+                    vy: (Math.random() - 0.7) * 12,
+                    radius: Math.random() * 4 + 2,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    opacity: 1,
+                    decay: Math.random() * 0.015 + 0.01
+                });
+            }
+
+            if (animId) cancelAnimationFrame(animId);
+
+            function update() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                let alive = false;
+
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.25; 
+                    p.opacity -= p.decay;
+
+                    if (p.opacity > 0) {
+                        alive = true;
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                        ctx.fillStyle = p.color;
+                        ctx.globalAlpha = p.opacity;
+                        ctx.fill();
+                    }
+                });
+
+                if (alive) {
+                    animId = requestAnimationFrame(update);
+                }
+            }
+            update();
+        }
+
+        window.addEventListener('beforeunload', () => {
+            if (discoTimer) clearInterval(discoTimer);
+        });
+    </script>
+	
+	<script>
+  // 1. Menonaktifkan Klik Kanan (Context Menu)
+  document.addEventListener('contextmenu', function(e) {
+    e.preventDefault();
+    alert('Maaf, fitur klik kanan dinonaktifkan.'); // Opsional: Hapus line ini jika tidak ingin ada pop-up
+  });
+
+  // 2. Menonaktifkan Shortcut Keyboard (Ctrl+U, Ctrl+S, F12, dll)
+  document.addEventListener('keydown', function(e) {
+    // Memblokir Ctrl+U (View Source)
+    if (e.ctrlKey && e.key === 'u') {
+      e.preventDefault();
+      return false;
+    }
+    
+    // Memblokir F12 (Developer Tools)
+    if (e.key === 'F12') {
+      e.preventDefault();
+      return false;
+    }
+
+    // Memblokir Ctrl+Shift+I (Developer Tools)
+    if (e.ctrlKey && e.shiftKey && e.key === 'I') {
+      e.preventDefault();
+      return false;
+    }
+
+    // Memblokir Ctrl+Shift+J (Developer Tools Console)
+    if (e.ctrlKey && e.shiftKey && e.key === 'J') {
+      e.preventDefault();
+      return false;
+    }
+
+    // Memblokir Ctrl+S (Save Page)
+    if (e.ctrlKey && e.key === 's') {
+      e.preventDefault();
+      return false;
+    }
+  });
+</script>
+
+</body>
+</html>
